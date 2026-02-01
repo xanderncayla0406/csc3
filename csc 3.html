@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC Motor Company, Inc. – Girard, IL</title>
+<style>
+/* ================================================
+   RESET & VARIABLES
+   ================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pb:#4169A0;
+  --db:#2B4976;
+  --dg:#2C2C2C;
+  --mg:#666;
+  --lg:#F8F8F8;
+  --bg:#DDD;
+  --w:#FFF;
+  --gold:#D4AF37;
+  --red:#e63946
+}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--dg);background:var(--w);line-height:1.6}
+a{text-decoration:none}
+button{font-family:inherit}
+img{max-width:100%;display:block}
+
+/* ================================================
+   TOP BAR – collapses to single line on mobile
+   ================================================ */
+.top-bar{background:var(--db);color:#fff;font-size:.78rem;padding:.35rem 0}
+.top-bar-inner{
+  max-width:1400px;margin:0 auto;padding:0 1rem;
+  display:flex;justify-content:space-between;align-items:center;gap:.5rem
+}
+.top-bar a{color:#fff;transition:color .2s}
+.top-bar a:hover{color:var(--gold)}
+.tb-left{display:flex;gap:1.2rem;align-items:center}
+
+/* ================================================
+   HEADER
+   ================================================ */
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);position:sticky;top:0;z-index:1000}
+.hdr{max-width:1400px;margin:0 auto;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.logo-wrap{display:flex;align-items:center;gap:.55rem;cursor:pointer;flex-shrink:0}
+.logo-wrap img{height:60px;width:auto}
+.co-name{font-size:1rem;font-weight:700;color:var(--db);text-transform:uppercase;letter-spacing:.5px}
+.co-loc{font-size:.72rem;color:var(--mg)}
+nav{display:flex;gap:.1rem;flex-wrap:wrap;justify-content:center}
+nav a{color:var(--dg);font-weight:600;padding:.5rem .78rem;font-size:.8rem;border-bottom:3px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--pb);border-bottom-color:var(--pb)}
+.admin-btn{background:var(--pb);color:#fff;padding:.5rem 1rem;border:none;cursor:pointer;font-weight:700;font-size:.78rem;transition:background .2s;flex-shrink:0}
+.admin-btn:hover{background:var(--db)}
+
+/* ================================================
+   PAGE SYSTEM
+   ================================================ */
+.page{display:none}.page.active{display:block}
+.container{max-width:1400px;margin:0 auto;padding:2rem 1rem}
+.ph{text-align:center;margin-bottom:1.6rem}
+.ph h1{font-size:1.85rem;color:var(--db);font-weight:700;margin-bottom:.3rem}
+.ph-div{width:58px;height:4px;background:var(--pb);margin:.55rem auto}
+.ph p{color:var(--mg);font-size:.92rem}
+
+/* ================================================
+   FILTER BAR
+   ================================================ */
+.filter-bar{background:var(--lg);border:1px solid var(--bg);padding:1rem;margin-bottom:1.2rem}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;max-width:1000px;margin:0 auto}
+.filter-group label{display:block;font-weight:600;font-size:.75rem;margin-bottom:.25rem;color:var(--dg)}
+.filter-group select,.filter-group input{width:100%;padding:.48rem .55rem;border:1px solid var(--bg);font-size:.82rem;background:#fff}
+.filter-group select:focus,.filter-group input:focus{outline:none;border-color:var(--pb)}
+.results-info{text-align:center;color:var(--mg);font-size:.8rem;margin-bottom:.8rem}
+
+/* ================================================
+   VEHICLE CARDS
+   ================================================ */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.2rem}
+.v-card{background:#fff;border:1px solid var(--bg);overflow:hidden;transition:all .2s;position:relative}
+.v-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.13);transform:translateY(-2px);border-color:var(--pb)}
+.v-img-wrap{position:relative;height:205px;background:var(--lg);overflow:hidden}
+.v-img-wrap img{width:100%;height:100%;object-fit:cover}
+.v-badge{position:absolute;top:.45rem;left:0;background:var(--pb);color:#fff;padding:.25rem .65rem;font-weight:700;font-size:.63rem;text-transform:uppercase;letter-spacing:.35px;z-index:1}
+.v-badge.new-badge{background:var(--red)}
+.v-info{padding:.85rem}
+.v-title{font-size:.96rem;font-weight:700;color:var(--db);margin-bottom:.25rem}
+.v-details{color:var(--mg);font-size:.75rem;line-height:1.5;margin-bottom:.45rem}
+.v-price{font-size:1.3rem;color:var(--pb);font-weight:700;margin-bottom:.65rem}
+.v-btn{display:block;width:100%;text-align:center;padding:.5rem;background:var(--dg);color:#fff;font-weight:600;font-size:.75rem;border:none;cursor:pointer;transition:background .2s}
+.v-btn:hover{background:var(--pb)}
+
+/* ================================================
+   HOME – HERO
+   ================================================ */
+.hero{position:relative;height:380px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.4)}
+.hero-inner{position:relative;z-index:1;max-width:680px;padding:0 1rem}
+.hero-inner h1{font-size:2.3rem;font-weight:700;margin-bottom:.45rem}
+.hero-inner p{font-size:1.05rem;margin-bottom:1.2rem;font-weight:300}
+.hero-cta{display:inline-block;padding:.72rem 1.9rem;background:var(--pb);color:#fff;border:none;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s}
+.hero-cta:hover{background:var(--db);transform:translateY(-2px)}
+
+/* ================================================
+   WARRANTY BANNER
+   ================================================ */
+.warranty-band{background:var(--lg);border-top:3px solid var(--pb);border-bottom:3px solid var(--pb);padding:2rem 1rem;text-align:center}
+.warranty-band h2{font-size:1.5rem;color:var(--db);margin-bottom:.45rem;font-weight:700}
+.warranty-band>p{color:var(--mg);font-size:.9rem;max-width:740px;margin:0 auto 1.4rem;line-height:1.7}
+.partner-row{display:flex;justify-content:center;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.partner-box{text-align:center}
+.partner-box .p-logo{height:62px;max-width:165px;object-fit:contain;margin:0 auto .35rem}
+.partner-box p{font-size:.74rem;color:var(--mg)}
+.partner-box strong{display:block;font-size:.82rem;color:var(--dg)}
+
+/* ================================================
+   ABOUT GRID
+   ================================================ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;max-width:1000px;margin:0 auto}
+.about-grid img{width:100%;border:3px solid var(--pb)}
+.about-text h3{font-size:1.3rem;color:var(--db);margin-bottom:.55rem;font-weight:700}
+.about-text p{color:var(--mg);line-height:1.8;margin-bottom:.6rem;font-size:.88rem}
+
+/* ================================================
+   CONTACT
+   ================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;max-width:1000px;margin:0 auto}
+.contact-grid iframe{border:3px solid var(--pb);width:100%;height:350px}
+.ci-item{margin-bottom:1.2rem}
+.ci-item .ci-label{font-weight:700;color:var(--dg);margin-bottom:.22rem;font-size:.85rem}
+.ci-item .ci-val{color:var(--mg);line-height:1.7;font-size:.85rem}
+.ci-item a{color:var(--pb);font-size:1.02rem;font-weight:700}
+
+/* ================================================
+   DETAIL PAGE – IMAGE CAROUSEL
+   ================================================ */
+.detail-container{max-width:1100px;margin:0 auto;padding:1.6rem 1rem 3rem}
+.back-btn{display:inline-flex;align-items:center;gap:.3rem;color:var(--pb);font-weight:600;cursor:pointer;margin-bottom:.85rem;font-size:.82rem;background:none;border:none}
+.back-btn:hover{color:var(--db)}
+.detail-title{font-size:1.7rem;color:var(--db);font-weight:700;margin-bottom:.9rem}
+.detail-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;margin-bottom:1.8rem}
+
+/* carousel */
+.carousel{position:relative;background:#1a1a1a;border-radius:3px;overflow:hidden;user-select:none}
+.carousel-main{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;cursor:pointer;background:#1a1a1a}
+.car-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:none;font-size:1.3rem;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:background .18s;z-index:2;line-height:1}
+.car-nav:hover{background:rgba(0,0,0,.75)}
+.car-nav.prev{left:.25rem}.car-nav.next{right:.25rem}
+.car-counter{position:absolute;bottom:.35rem;right:.4rem;background:rgba(0,0,0,.55);color:#fff;font-size:.67rem;padding:.15rem .38rem;border-radius:3px;z-index:2}
+.car-thumbs{display:flex;gap:4px;padding:8px;background:#1a1a1a;overflow-x:auto}
+.car-thumbs img{width:60px;height:45px;object-fit:cover;cursor:pointer;opacity:.6;transition:opacity .2s;border:2px solid transparent;flex-shrink:0}
+.car-thumbs img:hover,.car-thumbs img.active{opacity:1;border-color:var(--pb)}
+
+/* detail info */
+.d-price{font-size:1.9rem;color:var(--pb);font-weight:700;margin-bottom:.9rem;padding-bottom:.8rem;border-bottom:2px solid var(--bg)}
+.specs-title{font-size:.95rem;color:var(--db);font-weight:700;margin-bottom:.48rem;margin-top:.9rem}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.spec-item{padding:.55rem .6rem;background:var(--lg);border-left:3px solid var(--pb)}
+.spec-label{font-weight:700;font-size:.67rem;text-transform:uppercase;color:var(--dg);margin-bottom:.08rem}
+.spec-value{color:var(--mg);font-size:.78rem}
+.feat-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.25rem;margin-bottom:.9rem}
+.feat-list li{padding:.38rem .38rem .38rem 1.5rem;position:relative;font-size:.78rem;color:var(--dg)}
+.feat-list li:before{content:"✓";position:absolute;left:.38rem;color:var(--pb);font-weight:700}
+.d-desc{color:var(--mg);line-height:1.65;font-size:.82rem;margin-bottom:.55rem}
+
+/* payment calc */
+.calc-box{background:var(--lg);border:2px solid var(--pb);padding:1rem;margin-top:.9rem}
+.calc-box h4{text-align:center;color:var(--db);font-size:.88rem;margin-bottom:.55rem;font-weight:700}
+.calc-box label{font-size:.73rem;color:var(--dg);font-weight:600}
+.calc-box input{width:100%;padding:.42rem;border:1px solid var(--bg);margin:.2rem 0 .48rem;font-size:.8rem}
+.calc-result{background:#fff;border:2px solid var(--pb);padding:.75rem;text-align:center;margin-top:.45rem}
+.monthly{font-size:1.8rem;color:var(--pb);font-weight:700;margin:.28rem 0}
+.calc-note{font-size:.69rem;color:var(--mg)}
+.call-btn{display:block;text-align:center;padding:.68rem;background:var(--pb);color:#fff;font-weight:700;font-size:.85rem;border:none;cursor:pointer;margin-top:.9rem;transition:background .2s}
+.call-btn:hover{background:var(--db)}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+footer{background:var(--dg);color:#fff;padding:2rem 0 .8rem;margin-top:2.2rem}
+.footer-grid{max-width:1400px;margin:0 auto;padding:0 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1.6rem;margin-bottom:1.2rem}
+.footer-grid h3{color:#fff;font-size:.88rem;margin-bottom:.5rem;font-weight:700}
+.footer-grid p,.footer-grid a{color:#bbb;font-size:.74rem;display:block;margin-bottom:.28rem;line-height:1.65;cursor:pointer}
+.footer-grid a:hover{color:#fff}
+.footer-bottom{text-align:center;padding-top:.9rem;border-top:1px solid #444;color:#666;font-size:.7rem}
+
+/* ================================================
+   LOGIN MODAL
+   ================================================ */
+.login-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:3000;align-items:center;justify-content:center}
+.login-overlay.show{display:flex}
+.login-box{background:#fff;padding:1.8rem;width:90%;max-width:340px;text-align:center;border-radius:4px;position:relative}
+.login-box h2{color:var(--db);font-size:1.25rem;margin-bottom:.2rem}
+.login-sub{color:var(--mg);font-size:.75rem;margin-bottom:.9rem}
+.login-box input{width:100%;padding:.54rem;border:1px solid var(--bg);font-size:.88rem;margin-bottom:.55rem;border-radius:3px}
+.login-box input:focus{outline:none;border-color:var(--pb)}
+.login-err{color:var(--red);font-size:.73rem;margin-bottom:.35rem;min-height:.9rem}
+.login-btn{width:100%;padding:.58rem;background:var(--pb);color:#fff;border:none;font-weight:700;font-size:.88rem;cursor:pointer;border-radius:3px}
+.login-btn:hover{background:var(--db)}
+.login-x{position:absolute;top:.45rem;right:.55rem;background:none;border:none;color:var(--mg);font-size:1.45rem;cursor:pointer;line-height:1}
+.login-x:hover{color:var(--dg)}
+
+/* ================================================
+   ADMIN PANEL
+   ================================================ */
+.admin-panel{position:fixed;top:0;right:-680px;width:680px;height:100vh;background:#fff;box-shadow:-5px 0 22px rgba(0,0,0,.25);transition:right .28s;z-index:2000;overflow-y:auto}
+.admin-panel.open{right:0}
+.admin-hdr{background:var(--db);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.admin-hdr h2{font-size:1.15rem}
+.admin-close{background:none;border:none;color:#fff;font-size:1.65rem;cursor:pointer;line-height:1}
+.admin-tabs{display:flex;background:var(--lg);border-bottom:2px solid var(--bg)}
+.admin-tab{flex:1;padding:.7rem;text-align:center;border:none;background:none;font-weight:600;font-size:.75rem;cursor:pointer;transition:all .2s}
+.admin-tab.active{background:#fff;color:var(--pb);border-bottom:3px solid var(--pb)}
+.admin-body{padding:1.2rem}
+.admin-sec{display:none}.admin-sec.active{display:block}
+.fg{margin-bottom:.82rem}
+.fg label{display:block;font-weight:600;font-size:.72rem;color:var(--dg);margin-bottom:.18rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:.48rem;border:1px solid var(--bg);font-size:.8rem;font-family:inherit}
+.fg textarea{min-height:68px;resize:vertical}
+.na-row{display:flex;align-items:center;gap:.45rem;padding:.5rem .55rem;background:#eef4ff;border:2px solid var(--pb);border-radius:3px;margin-top:.12rem}
+.na-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--pb);cursor:pointer;flex-shrink:0}
+.na-row label{font-size:.8rem;font-weight:600;color:var(--db);margin:0;cursor:pointer}
+.submit-btn{width:100%;padding:.68rem;background:var(--pb);color:#fff;border:none;font-weight:700;font-size:.85rem;cursor:pointer;margin-top:.35rem}
+.submit-btn:hover{background:var(--db)}
+.v-list-item{padding:.65rem;border:1px solid var(--bg);margin-bottom:.45rem;display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.v-list-item strong{font-size:.8rem}
+.v-list-item small{color:var(--mg);font-size:.68rem}
+.btn-row{display:flex;gap:.28rem;flex-shrink:0}
+.edit-btn,.del-btn{padding:.32rem .6rem;border:none;cursor:pointer;font-weight:600;font-size:.68rem;color:#fff}
+.edit-btn{background:var(--pb)}.edit-btn:hover{background:var(--db)}
+.del-btn{background:var(--red)}.del-btn:hover{background:#c82333}
+.ie-area{width:100%;min-height:170px;padding:.5rem;border:1px solid var(--bg);font-family:monospace;font-size:.68rem;resize:vertical}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media(max-width:900px){
+  .detail-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  /* TOP BAR: minimal on mobile */
+  .top-bar{padding:.2rem 0}
+  .top-bar-inner{justify-content:center;flex-wrap:wrap;gap:.15rem}
+  .tb-left{gap:.6rem}
+  .tb-left span{display:none}
+  .top-bar-inner>span{font-size:.65rem;display:none}
+  .tb-left a{font-size:.72rem}
+
+  .hdr{flex-direction:column;gap:.42rem;padding:.5rem .7rem}
+  .logo-wrap img{height:44px}
+  .co-name{font-size:.82rem}
+  nav a{padding:.38rem .55rem;font-size:.72rem}
+  .hero{height:280px}
+  .hero-inner h1{font-size:1.6rem}
+  .hero-inner p{font-size:.88rem}
+  .inv-grid{grid-template-columns:1fr}
+  .admin-panel{width:100%;right:-100%}
+  .specs-grid,.feat-list{grid-template-columns:1fr}
+  .partner-row{gap:1.2rem}
+  .about-grid img{order:-1}
+  .car-thumbs img{width:50px;height:38px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="tb-left">
+      <span>📍 711 North 3rd Street, Girard, IL 62640</span>
+      <a href="tel:2176272007">📞 217-627-2007</a>
+    </div>
+    <span>Mon–Fri 9AM–6PM &nbsp;|&nbsp; Sat 9AM–4PM</span>
+  </div>
+</div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="hdr">
+    <div class="logo-wrap" onclick="showPage('home')">
+      <img src="csc-logo.png" alt="CSC Motor Company">
+      <div>
+        <div class="co-name">CSC Motor Company, Inc.</div>
+        <div class="co-loc">Girard, IL</div>
+      </div>
+    </div>
+    <nav>
+      <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+      <a id="nav-new" onclick="showPage('new')">New Arrivals</a>
+      <a id="nav-vehicles" onclick="showPage('vehicles')">Vehicles</a>
+      <a id="nav-golf" onclick="showPage('golf')">Golf Carts</a>
+      <a id="nav-about" onclick="showPage('about')">About</a>
+      <a id="nav-contact" onclick="showPage('contact')">Contact</a>
+    </nav>
+    <button class="admin-btn" onclick="openLogin()">Admin</button>
+  </div>
+</header>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="page-home" class="page active">
+  <!-- Hero: golf cart photo -->
+  <div class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-inner">
+      <h1>Quality Pre-Owned Vehicles</h1>
+      <p>Your trusted dealer in Central Illinois — cars, trucks, SUVs &amp; golf carts</p>
+      <button class="hero-cta" onclick="showPage('vehicles')">Browse Inventory</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Your Trusted Local Dealer</h3>
+        <p>Located in Girard, Illinois, CSC Motor Company has been serving Central Illinois with quality pre-owned vehicles for over a decade. We specialize in reliable cars, trucks, SUVs, and golf carts at competitive prices.</p>
+        <p>Every vehicle on our lot undergoes thorough inspection to ensure you're getting a dependable vehicle you can count on. Stop by today!</p>
+      </div>
+      <img id="about-img" src="" alt="CSC Motor Company">
+    </div>
+  </div>
+  <div class="warranty-band">
+    <h2>Best Warranty Protection Available</h2>
+    <p>At CSC Motor Company we stand behind every vehicle we sell. We offer the best warranty plans available through <strong>ASC Warranty</strong>, and competitive financing through <strong>Scott Credit Union</strong>. Drive with confidence knowing you're covered.</p>
+    <div class="partner-row">
+      <div class="partner-box">
+        <svg class="p-logo" viewBox="0 0 195 68" xmlns="http://www.w3.org/2000/svg">
+          <rect width="195" height="68" rx="4" fill="#1a3c5e"/>
+          <text x="97" y="32" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="25" font-weight="900" fill="#fff" letter-spacing="3">ASC</text>
+          <text x="97" y="49" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" fill="#7ab8d9" letter-spacing="4">WARRANTY</text>
+          <rect x="26" y="56" width="143" height="1.1" fill="#7ab8d9"/>
+        </svg>
+        <p><strong>ASC Warranty Plans</strong><br>Comprehensive coverage options</p>
+      </div>
+      <div class="partner-box">
+        <svg class="p-logo" viewBox="0 0 195 68" xmlns="http://www.w3.org/2000/svg">
+          <rect width="195" height="68" rx="4" fill="#003366"/>
+          <circle cx="36" cy="34" r="19" fill="none" stroke="#d4af37" stroke-width="2.4"/>
+          <text x="36" y="40" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" fill="#d4af37">S</text>
+          <text x="117" y="30" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="15.5" fill="#fff">SCOTT</text>
+          <text x="117" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7ab8d9" letter-spacing="2.1">CREDIT UNION</text>
+        </svg>
+        <p><strong>Scott Credit Union</strong><br>Competitive financing rates</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NEW ARRIVALS ═══════════════ -->
+<div id="page-new" class="page">
+  <div class="container">
+    <div class="ph"><h1>New Arrivals</h1><div class="ph-div"></div><p>Our latest additions — freshly added to the lot</p></div>
+    <div id="new-grid" class="inv-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ VEHICLES ═══════════════ -->
+<div id="page-vehicles" class="page">
+  <div class="container">
+    <div class="ph"><h1>Pre-Owned Vehicles</h1><div class="ph-div"></div><p>Browse our full selection of cars, trucks &amp; SUVs</p></div>
+    <div class="filter-bar">
+      <div class="filter-grid">
+        <div class="filter-group"><label>Type</label><select id="f-type" onchange="applyFilters()"><option value="">All Types</option><option value="cars">Cars</option><option value="trucks">Trucks</option><option value="suv">SUVs</option></select></div>
+        <div class="filter-group"><label>Make</label><select id="f-make" onchange="applyFilters()"><option value="">All Makes</option></select></div>
+        <div class="filter-group"><label>Max Price</label><select id="f-price" onchange="applyFilters()"><option value="">Any Price</option><option value="10000">Under $10,000</option><option value="15000">Under $15,000</option><option value="20000">Under $20,000</option><option value="25000">Under $25,000</option><option value="30000">Under $30,000</option><option value="40000">Under $40,000</option></select></div>
+        <div class="filter-group"><label>Search</label><input type="text" id="f-search" placeholder="Keyword…" oninput="applyFilters()"></div>
+      </div>
+    </div>
+    <div class="results-info" id="res-count"></div>
+    <div id="veh-grid" class="inv-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ GOLF CARTS ═══════════════ -->
+<div id="page-golf" class="page">
+  <div class="container">
+    <div class="ph"><h1>Golf Carts</h1><div class="ph-div"></div><p>Quality Club Car golf carts for sale</p></div>
+    <div id="golf-grid" class="inv-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="page-about" class="page">
+  <div class="container">
+    <div class="ph"><h1>About Us</h1><div class="ph-div"></div><p>Your trusted local dealer since 2010</p></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Welcome to CSC Motor Company</h3>
+        <p>Located in Girard, Illinois, CSC Motor Company has been serving Central Illinois with quality pre-owned vehicles for over a decade.</p>
+        <p>Our commitment to customer satisfaction and transparent business practices has made us a trusted name in the community. Every vehicle undergoes thorough inspection before hitting our lot.</p>
+        <p>Whether you need a family vehicle, a work truck, or a golf cart, we're here to help at a price you can afford.</p>
+      </div>
+      <img id="about-img-2" src="" alt="CSC Motor Company">
+    </div>
+  </div>
+  <div class="warranty-band">
+    <h2>Best Warranty &amp; Financing Options</h2>
+    <p>We partner with industry leaders to provide the best protection and financing available for every vehicle we sell.</p>
+    <div class="partner-row">
+      <div class="partner-box">
+        <svg class="p-logo" viewBox="0 0 195 68" xmlns="http://www.w3.org/2000/svg"><rect width="195" height="68" rx="4" fill="#1a3c5e"/><text x="97" y="32" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="25" font-weight="900" fill="#fff" letter-spacing="3">ASC</text><text x="97" y="49" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" fill="#7ab8d9" letter-spacing="4">WARRANTY</text><rect x="26" y="56" width="143" height="1.1" fill="#7ab8d9"/></svg>
+        <p><strong>ASC Warranty Plans</strong><br>Comprehensive coverage</p>
+      </div>
+      <div class="partner-box">
+        <svg class="p-logo" viewBox="0 0 195 68" xmlns="http://www.w3.org/2000/svg"><rect width="195" height="68" rx="4" fill="#003366"/><circle cx="36" cy="34" r="19" fill="none" stroke="#d4af37" stroke-width="2.4"/><text x="36" y="40" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" fill="#d4af37">S</text><text x="117" y="30" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="15.5" fill="#fff">SCOTT</text><text x="117" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7ab8d9" letter-spacing="2.1">CREDIT UNION</text></svg>
+        <p><strong>Scott Credit Union</strong><br>Competitive rates</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div id="page-contact" class="page">
+  <div class="container">
+    <div class="ph"><h1>Contact Us</h1><div class="ph-div"></div><p>Visit us or give us a call</p></div>
+    <div class="contact-grid">
+      <div>
+        <h3 style="color:var(--db);font-size:1.15rem;margin-bottom:.9rem;font-weight:700">Visit Our Dealership</h3>
+        <div class="ci-item"><div class="ci-label">Address</div><div class="ci-val">711 North 3rd Street<br>Girard, IL 62640</div></div>
+        <div class="ci-item"><div class="ci-label">Phone</div><a href="tel:2176272007">217-627-2007</a></div>
+        <div class="ci-item"><div class="ci-label">Hours</div><div class="ci-val">Monday – Friday: 9:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM<br>Sunday: Closed</div></div>
+      </div>
+      <iframe src="https://www.google.com/maps?q=711+N+3rd+St,+Girard,+IL+62640&output=embed" width="100%" height="350" style="border:3px solid var(--pb)" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DETAIL PAGE ═══════════════ -->
+<div id="page-detail" class="page"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div><h3>CSC Motor Company, Inc.</h3><p>Your trusted source for quality pre-owned vehicles in Central Illinois. Serving Girard and surrounding communities since 2010.</p></div>
+    <div><h3>Quick Links</h3>
+      <a onclick="showPage('vehicles')">Pre-Owned Vehicles</a>
+      <a onclick="showPage('golf')">Golf Carts</a>
+      <a onclick="showPage('new')">New Arrivals</a>
+      <a onclick="showPage('about')">About Us</a>
+      <a onclick="showPage('contact')">Contact Us</a>
+    </div>
+    <div><h3>Contact</h3><p>📍 711 North 3rd Street<br>Girard, IL 62640</p><p>📞 <a href="tel:2176272007">217-627-2007</a></p><p>Mon–Fri 9AM–6PM<br>Sat 9AM–4PM</p></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 CSC Motor Company, Inc. All rights reserved.</div>
+</footer>
+
+<!-- ═══════════════ LOGIN MODAL ═══════════════ -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-box">
+    <button class="login-x" onclick="closeLogin()">&times;</button>
+    <h2>Admin Login</h2>
+    <p class="login-sub">Enter your credentials to access the admin panel</p>
+    <input type="text" id="login-user" placeholder="Username" autocomplete="off">
+    <input type="password" id="login-pass" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')attemptLogin()">
+    <div class="login-err" id="login-err"></div>
+    <button class="login-btn" onclick="attemptLogin()">Login</button>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN PANEL ═══════════════ -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-hdr"><h2>Admin Panel</h2><button class="admin-close" onclick="closeAdmin()">&times;</button></div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab(this,'add')">Add Vehicle</button>
+    <button class="admin-tab" onclick="switchTab(this,'manage')">Manage</button>
+    <button class="admin-tab" onclick="switchTab(this,'ie')">Import / Export</button>
+  </div>
+  <div class="admin-body">
+    <!-- ADD -->
+    <div id="sec-add" class="admin-sec active">
+      <form id="add-form">
+        <div class="fg"><label>Year *</label><input type="text" id="a-year" required placeholder="2020"></div>
+        <div class="fg"><label>Make *</label><input type="text" id="a-make" required placeholder="CHEVROLET"></div>
+        <div class="fg"><label>Model *</label><input type="text" id="a-model" required placeholder="SILVERADO"></div>
+        <div class="fg"><label>Type *</label><select id="a-type" required><option value="cars">Car</option><option value="trucks">Truck</option><option value="suv">SUV</option><option value="golfcart">Golf Cart</option></select></div>
+        <div class="fg"><label>Price (number, or type "Call for Price") *</label><input type="text" id="a-price" required placeholder="25000"></div>
+        <div class="fg"><label>Color</label><input type="text" id="a-color" placeholder="Black"></div>
+        <div class="fg"><label>Mileage</label><input type="text" id="a-mileage" placeholder="45,000"></div>
+        <div class="fg"><label>Engine</label><input type="text" id="a-engine" placeholder="5.3L 8cyl"></div>
+        <div class="fg"><label>Drivetrain</label><input type="text" id="a-drive" placeholder="4WD"></div>
+        <div class="fg"><label>Body Style</label><input type="text" id="a-body" placeholder="PICKUP TRUCK"></div>
+        <div class="fg"><label>VIN</label><input type="text" id="a-vin" placeholder="1GCVKREC1LZ123456"></div>
+        <div class="fg"><label>Stock #</label><input type="text" id="a-stock" placeholder="T1234"></div>
+        <div class="fg"><label>Image URLs (one per line — first one = main photo)</label><textarea id="a-imgs" rows="4" placeholder="https://example.com/photo1.jpg&#10;https://example.com/photo2.jpg&#10;https://example.com/photo3.jpg"></textarea></div>
+        <div class="fg"><label>Features (one per line)</label><textarea id="a-feat" rows="4" placeholder="Leather Seats&#10;Backup Camera&#10;Navigation"></textarea></div>
+        <div class="fg"><label>Description</label><textarea id="a-desc" rows="2" placeholder="Great condition…"></textarea></div>
+        <div class="fg">
+          <div class="na-row">
+            <input type="checkbox" id="a-new">
+            <label for="a-new">⭐ Mark as New Arrival — appears on the New Arrivals page</label>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Add Vehicle</button>
+      </form>
+    </div>
+    <!-- MANAGE -->
+    <div id="sec-manage" class="admin-sec"><div id="manage-list"></div></div>
+    <!-- IMPORT / EXPORT -->
+    <div id="sec-ie" class="admin-sec">
+      <div class="fg"><label>JSON Data</label><textarea class="ie-area" id="ie-data"></textarea></div>
+      <button class="submit-btn" onclick="exportData()" style="margin-bottom:.5rem">Export Data</button>
+      <button class="submit-btn" onclick="importData()">Import Data</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── IMAGE BASE URL ────────────────────────────────────────
+var B = "https://www.fridayimages.com/66604378453874538945378/";
+
+// ─── VEHICLE DATABASE with verified image counts ───────────
+// Each vehicle has imageCount which is how many images actually exist for it
+var DB = [
+  {id:1,year:"2013",make:"RAM",model:"1500 SLT",type:"trucks",price:16495,color:"Silver",mileage:"134,567",engine:"5.7L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1C6RR7LT4DS636384",stock:"S636384",imageCount:5,features:["Power Windows","Power Locks","Air Conditioning","Cruise Control","AM/FM Radio","4-Wheel Drive"],description:"Well-maintained RAM 1500 with powerful V8 engine.",newArrival:false},
+  {id:2,year:"2022",make:"CHEVROLET",model:"EQUINOX LT AWD",type:"suv",price:17995,color:"Grey",mileage:"68,543",engine:"1.5L 4cyl",drivetrain:"AWD",bodystyle:"SPORT UTILITY VEHICLE",vin:"2GNAXUEV4N6114942",stock:"6114942",imageCount:5,features:["Backup Camera","Bluetooth","Power Windows","Power Locks","Air Conditioning","Cruise Control","All-Wheel Drive"],description:"Modern Equinox with low miles and excellent fuel economy.",newArrival:false},
+  {id:3,year:"2022",make:"CHEVROLET",model:"EQUINOX LT",type:"suv",price:18495,color:"Grey",mileage:"43,790",engine:"1.5L 4cyl",drivetrain:"FWD",bodystyle:"SPORT UTILITY VEHICLE",vin:"2GNAXKEV8N6132316",stock:"6132316",imageCount:5,features:["Backup Camera","Bluetooth","Power Windows","Air Conditioning","Cruise Control"],description:"Low mileage 2022 Equinox in excellent condition.",newArrival:false},
+  {id:4,year:"2024",make:"CHEVROLET",model:"MALIBU LT",type:"cars",price:18995,color:"Black",mileage:"33,907",engine:"1.5L 4cyl",drivetrain:"FWD",bodystyle:"SEDAN",vin:"1G1ZD5ST5RF208362",stock:"F208362",imageCount:5,features:["Backup Camera","Bluetooth","Power Windows","Power Locks","Air Conditioning","Cruise Control","Touchscreen Display"],description:"Nearly new 2024 Malibu with modern features.",newArrival:false},
+  {id:5,year:"2017",make:"CHEVROLET",model:"SILVERADO K1500 LT",type:"trucks",price:21995,color:"Blue",mileage:"122,309",engine:"5.3L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"3GCUKREC9HG466343",stock:"M466343",imageCount:5,features:["4-Wheel Drive","Power Windows","Power Locks","Air Conditioning","Cruise Control","Tow Package"],description:"Reliable Silverado 1500 ready for work or play.",newArrival:false},
+  {id:6,year:"2022",make:"CHEVROLET",model:"SILVERADO K1500 LT-L",type:"trucks",price:34995,color:"White",mileage:"37,120",engine:"2.7L 4cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1GCPDKEK9NZ502940",stock:"Z502940",imageCount:5,features:["Backup Camera","Bluetooth","4-Wheel Drive","Power Windows","Air Conditioning","Cruise Control","Touchscreen"],description:"Low mileage 2022 Silverado with modern features.",newArrival:false},
+  {id:7,year:"2019",make:"FORD",model:"F150 SUPER CAB",type:"trucks",price:23995,color:"Black",mileage:"84,210",engine:"5.0L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1FTFX1E5XKKF03008",stock:"KF03008",imageCount:5,features:["4-Wheel Drive","Power Windows","Power Locks","Air Conditioning","Cruise Control","Backup Camera"],description:"Powerful F150 with V8 engine.",newArrival:false},
+  {id:8,year:"2016",make:"FORD",model:"TAURUS SEL",type:"cars",price:7495,color:"Grey",mileage:"167,311",engine:"3.5L 6cyl",drivetrain:"FWD",bodystyle:"SEDAN",vin:"1FAHP2E82GG138140",stock:"F138140",imageCount:5,features:["Power Windows","Power Locks","Air Conditioning","Cruise Control"],description:"Affordable sedan with spacious interior.",newArrival:false},
+  {id:9,year:"2017",make:"GMC",model:"SIERRA K1500 SLE",type:"trucks",price:"Call for Price",color:"",mileage:"",engine:"5.3L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1GTV2MEC9HZ339406",stock:"Z339406",imageCount:5,features:["4-Wheel Drive","Power Windows","Air Conditioning"],description:"GMC Sierra ready for work.",newArrival:false},
+  {id:10,year:"2017",make:"GMC",model:"SIERRA K2500 SLE",type:"trucks",price:29995,color:"Silver",mileage:"84,309",engine:"6.0L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1GT12SEGXHF238883",stock:"F238883",imageCount:5,features:["4-Wheel Drive","Power Windows","Power Locks","Air Conditioning","Heavy Duty"],description:"Heavy duty Sierra K2500.",newArrival:false},
+  {id:11,year:"2019",make:"JEEP",model:"GRAND CHEROKEE LIMITED",type:"suv",price:16995,color:"Black",mileage:"84,309",engine:"3.6L 6cyl",drivetrain:"4WD",bodystyle:"SPORT UTILITY VEHICLE",vin:"1C4RJFBGXKC842279",stock:"C842279",imageCount:5,features:["Leather Seats","Heated Seats","Backup Camera","4-Wheel Drive","Power Windows","Air Conditioning","Cruise Control"],description:"Luxury Grand Cherokee with premium features.",newArrival:false},
+  {id:12,year:"2015",make:"JEEP",model:"WRANGLER UNLIMITED SAHARA",type:"suv",price:16995,color:"Red",mileage:"108,432",engine:"3.6L 6cyl",drivetrain:"4WD",bodystyle:"SPORT UTILITY VEHICLE",vin:"1C4BJWEG2FL758380",stock:"L758380",imageCount:5,features:["4-Wheel Drive","Removable Top","Power Windows","Air Conditioning"],description:"Classic Wrangler Unlimited ready for adventure.",newArrival:false},
+  {id:13,year:"2017",make:"RAM",model:"1500 LARAMIE",type:"trucks",price:17995,color:"Grey",mileage:"151,209",engine:"5.7L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1C6RR7NT3HS627825",stock:"S627825",imageCount:5,features:["Leather Seats","4-Wheel Drive","Power Windows","Power Locks","Air Conditioning","Cruise Control"],description:"Laramie trim with luxury features.",newArrival:false},
+  {id:14,year:"2017",make:"RAM",model:"1500 REBEL",type:"trucks",price:23995,color:"Maroon",mileage:"106,098",engine:"5.7L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"1C6RR7YT4HS809383",stock:"S809383",imageCount:5,features:["Off-Road Package","4-Wheel Drive","Power Windows","Air Conditioning","Cruise Control"],description:"Rebel edition with off-road capabilities.",newArrival:false},
+  {id:15,year:"2016",make:"RAM",model:"1500 SLT",type:"trucks",price:18495,color:"Maroon",mileage:"98,765",engine:"5.7L 8cyl",drivetrain:"4WD",bodystyle:"PICKUP TRUCK",vin:"3C6RR7LT8GG250272",stock:"G250272",imageCount:5,features:["4-Wheel Drive","Power Windows","Power Locks","Air Conditioning"],description:"Reliable RAM 1500 work truck.",newArrival:false},
+  {id:16,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:5750,color:"Grey",mileage:"0",engine:"Fuel Injected",drivetrain:"",bodystyle:"GOLF CART",vin:"345155252525235",stock:"G-09871",imageCount:1,features:["Fuel Injected","Lights","Windshield"],description:"Fuel injected golf cart in grey.",newArrival:false},
+  {id:17,year:"2017",make:"CLUB CAR",model:"PRECEDENT",type:"golfcart",price:7750,color:"",mileage:"0",engine:"Fuel Injected",drivetrain:"",bodystyle:"GOLF CART",vin:"987665454544",stock:"G-43198",imageCount:1,features:["Fuel Injected","Lights"],description:"Club Car Precedent fuel injected.",newArrival:false},
+  {id:18,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:7495,color:"Black/Orange",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"318E1038R03808R",stock:"G-76100",imageCount:1,features:["Electric","New Trojan Batteries","Lights","Windshield"],description:"Electric golf cart with new Trojan batteries.",newArrival:false},
+  {id:19,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:7495,color:"Orange Bolt",mileage:"0",engine:"Fuel Injected",drivetrain:"",bodystyle:"GOLF CART",vin:"098097875546587",stock:"G-09831",imageCount:1,features:["Fuel Injected","Custom Paint","Lights"],description:"Custom orange bolt paint fuel injected cart.",newArrival:false},
+  {id:20,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:9995,color:"Orange/Black",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"08098687546546545",stock:"G-09871",imageCount:1,features:["Electric","6-Passenger","New Trojan Batteries","Extended Roof"],description:"6-passenger electric cart with new batteries.",newArrival:false},
+  {id:21,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:8995,color:"Black/Silver",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"9873638289933",stock:"G-23986",imageCount:1,features:["Electric","New Bolt Energy 10-Year Lithium Battery","Premium Battery"],description:"Premium lithium battery with 10-year warranty.",newArrival:false},
+  {id:22,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:7495,color:"Blue/Black",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"09841841849018498",stock:"G-33876",imageCount:1,features:["Electric","New Trojan Batteries","Lights"],description:"Blue and black electric cart.",newArrival:false},
+  {id:23,year:"2018",make:"CLUB CAR",model:"PRECEDENT",type:"golfcart",price:6250,color:"Yellow/Black",mileage:"0",engine:"Fuel Injected",drivetrain:"",bodystyle:"GOLF CART",vin:"9872782901830283",stock:"G-43100",imageCount:1,features:["Fuel Injected","Custom Colors"],description:"Yellow and black Precedent.",newArrival:false},
+  {id:24,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:7995,color:"Silver/Black",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"20978109489074014",stock:"G-66554",imageCount:1,features:["Electric","New Trojan Batteries","Lights"],description:"Silver and black electric cart.",newArrival:false},
+  {id:25,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:7250,color:"Orange Ghost Flame",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"342353252525",stock:"G-88712",imageCount:1,features:["Electric","New Trojan Batteries","Custom Ghost Flame Paint"],description:"Custom ghost flame paint electric cart.",newArrival:false},
+  {id:26,year:"2020",make:"CLUB CAR",model:"TEMPO",type:"golfcart",price:5495,color:"Grey",mileage:"0",engine:"Electric",drivetrain:"",bodystyle:"GOLF CART",vin:"08301848144709812",stock:"G-90909",imageCount:1,features:["Electric","New Trojan Batteries"],description:"Grey electric cart with new batteries.",newArrival:false}
+];
+
+// Function to get images for a vehicle based on its imageCount
+function getImages(v) {
+  // If vehicle has custom images array, use that
+  if (v.images && v.images.length > 0) {
+    return v.images;
+  }
+  // Otherwise build from VIN and imageCount
+  var imgs = [];
+  var count = v.imageCount || 1;
+  if (count >= 1) imgs.push(B + v.vin + ".jpg");
+  for (var i = 2; i <= count; i++) {
+    imgs.push(B + v.vin + "_" + i + ".jpg");
+  }
+  return imgs;
+}
+
+// ─── PERSISTENCE ───────────────────────────────────────────
+(function() {
+  var s = localStorage.getItem('csc_db');
+  if (s) DB = JSON.parse(s);
+})();
+function save() {
+  localStorage.setItem('csc_db', JSON.stringify(DB));
+}
+
+// Set hero background to a golf cart image
+(function() {
+  var golfCart = DB.find(function(v) { return v.type === 'golfcart'; });
+  if (golfCart) {
+    var imgs = getImages(golfCart);
+    if (imgs[0]) {
+      document.getElementById('hero-bg').style.backgroundImage = "url('" + imgs[0] + "')";
+    }
+  }
+  // Set about section images to a nice golf cart
+  var aboutImg = document.getElementById('about-img');
+  var aboutImg2 = document.getElementById('about-img-2');
+  if (golfCart) {
+    var imgs = getImages(golfCart);
+    if (aboutImg) aboutImg.src = imgs[0];
+    if (aboutImg2) aboutImg2.src = imgs[0];
+  }
+})();
+
+// ─── PAGE NAV ──────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('nav a').forEach(function(a) { a.classList.remove('active'); });
+  
+  var pageEl = document.getElementById('page-' + id);
+  if (pageEl) {
+    pageEl.classList.add('active');
+  }
+  
+  var navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  
+  window.scrollTo(0, 0);
+  
+  if (id === 'vehicles') { populateFilters(); applyFilters(); }
+  if (id === 'golf') renderGolf();
+  if (id === 'new') renderNew();
+}
+
+// ─── FILTERS ───────────────────────────────────────────────
+function populateFilters() {
+  var makes = [...new Set(DB.filter(function(v) { return v.type !== 'golfcart'; }).map(function(v) { return v.make; }))].sort();
+  var sel = document.getElementById('f-make');
+  sel.innerHTML = '<option value="">All Makes</option>' + makes.map(function(m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
+}
+
+function applyFilters() {
+  var t = document.getElementById('f-type').value;
+  var m = document.getElementById('f-make').value.toLowerCase();
+  var px = parseInt(document.getElementById('f-price').value) || Infinity;
+  var s = document.getElementById('f-search').value.toLowerCase();
+  
+  var r = DB.filter(function(v) {
+    if (v.type === 'golfcart') return false;
+    if (t && v.type !== t) return false;
+    if (m && v.make.toLowerCase() !== m) return false;
+    if (typeof v.price === 'number' && v.price > px) return false;
+    if (s && !(v.year + ' ' + v.make + ' ' + v.model + ' ' + (v.color || '')).toLowerCase().includes(s)) return false;
+    return true;
+  });
+  
+  document.getElementById('res-count').textContent = 'Showing ' + r.length + ' vehicle' + (r.length !== 1 ? 's' : '');
+  document.getElementById('veh-grid').innerHTML = r.map(function(v) { return cardHTML(v); }).join('');
+}
+
+function renderGolf() {
+  document.getElementById('golf-grid').innerHTML = DB.filter(function(v) { return v.type === 'golfcart'; }).map(function(v) { return cardHTML(v, 'GOLF CART'); }).join('');
+}
+
+function renderNew() {
+  var arr = DB.filter(function(v) { return v.newArrival; });
+  document.getElementById('new-grid').innerHTML = arr.length
+    ? arr.map(function(v) { return cardHTML(v); }).join('')
+    : '<p style="text-align:center;padding:3rem;color:var(--mg);grid-column:1/-1">No new arrivals right now — check back soon!</p>';
+}
+
+// ─── CARD HTML ─────────────────────────────────────────────
+function cardHTML(v, forceBadge) {
+  var badge = forceBadge || (v.type === 'cars' ? 'CAR' : v.type === 'trucks' ? 'TRUCK' : v.type === 'suv' ? 'SUV' : 'GOLF CART');
+  var imgs = getImages(v);
+  var isNew = v.newArrival;
+  var priceDisplay = typeof v.price === 'number' ? '$' + v.price.toLocaleString() : v.price;
+  
+  return '<div class="v-card">' +
+    '<div class="v-img-wrap">' +
+      '<div class="v-badge' + (isNew ? ' new-badge' : '') + '">' + (isNew ? '★ NEW ' : '') + badge + '</div>' +
+      '<img src="' + (imgs[0] || '') + '" alt="' + v.year + ' ' + v.make + ' ' + v.model + '" loading="lazy">' +
+    '</div>' +
+    '<div class="v-info">' +
+      '<div class="v-title">' + v.year + ' ' + v.make + ' ' + v.model + '</div>' +
+      '<div class="v-details">' +
+        (v.color ? '🎨 ' + v.color : '') + ((v.color && v.mileage && v.mileage !== '0') ? ' • ' : '') +
+        (v.mileage && v.mileage !== '0' ? '📏 ' + v.mileage + ' mi' : '') + '<br>' +
+        (v.engine ? '🔧 ' + v.engine : '') + ((v.engine && v.drivetrain) ? ' • ' : '') +
+        (v.drivetrain || '') +
+      '</div>' +
+      '<div class="v-price">' + priceDisplay + '</div>' +
+      '<button class="v-btn" onclick="showDetail(' + v.id + ')">View Details</button>' +
+    '</div>' +
+  '</div>';
+}
+
+// ─── DETAIL PAGE ───────────────────────────────────────────
+var _slide = 0, _imgs = [];
+
+function showDetail(id) {
+  var v = DB.find(function(x) { return x.id === id; });
+  if (!v) return;
+  
+  _imgs = getImages(v);
+  _slide = 0;
+
+  var price = typeof v.price === 'number' ? v.price : 0;
+  var dp = Math.round(price * 0.1);
+  var loan = price - dp, rate = 5, months = 60;
+  var mr = (rate / 100) / 12;
+  var pmt = mr > 0 ? loan * (mr * Math.pow(1 + mr, months)) / (Math.pow(1 + mr, months) - 1) : loan / months;
+
+  var similar = DB.filter(function(x) { return x.id !== id && x.type === v.type && x.type !== 'golfcart'; }).slice(0, 3);
+  var backPage = v.type === 'golfcart' ? 'golf' : 'vehicles';
+  var backLabel = v.type === 'golfcart' ? 'Golf Carts' : 'Vehicles';
+
+  // Thumbnails
+  var thumbsHtml = _imgs.map(function(img, i) {
+    return '<img src="' + img + '" onclick="goSlide(' + i + ')" class="' + (i === 0 ? 'active' : '') + '">';
+  }).join('');
+
+  // Carousel - only show nav buttons if more than 1 image
+  var carH = '<div class="carousel" id="carousel">' +
+    '<img class="carousel-main" id="car-img" src="' + _imgs[0] + '" alt="' + v.year + ' ' + v.make + ' ' + v.model + '">' +
+    (_imgs.length > 1 ? '<button class="car-nav prev" onclick="chgSlide(-1)">&#10094;</button><button class="car-nav next" onclick="chgSlide(1)">&#10095;</button>' : '') +
+    (_imgs.length > 1 ? '<div class="car-counter" id="car-counter">1 / ' + _imgs.length + '</div>' : '') +
+  '</div>' +
+  (_imgs.length > 1 ? '<div class="car-thumbs" id="car-thumbs">' + thumbsHtml + '</div>' : '');
+
+  // Specs
+  var specsH = '<div class="specs-grid">' +
+    (v.stock ? '<div class="spec-item"><div class="spec-label">Stock #</div><div class="spec-value">' + v.stock + '</div></div>' : '') +
+    (v.mileage && v.mileage !== '0' ? '<div class="spec-item"><div class="spec-label">Mileage</div><div class="spec-value">' + v.mileage + ' mi</div></div>' : '') +
+    (v.color ? '<div class="spec-item"><div class="spec-label">Color</div><div class="spec-value">' + v.color + '</div></div>' : '') +
+    (v.bodystyle ? '<div class="spec-item"><div class="spec-label">Body Style</div><div class="spec-value">' + v.bodystyle + '</div></div>' : '') +
+    (v.engine ? '<div class="spec-item"><div class="spec-label">Engine</div><div class="spec-value">' + v.engine + '</div></div>' : '') +
+    (v.drivetrain ? '<div class="spec-item"><div class="spec-label">Drivetrain</div><div class="spec-value">' + v.drivetrain + '</div></div>' : '') +
+    (v.vin ? '<div class="spec-item" style="grid-column:1/-1"><div class="spec-label">VIN</div><div class="spec-value" style="font-size:.7rem;word-break:break-all">' + v.vin + '</div></div>' : '') +
+  '</div>';
+
+  var priceDisplay = typeof v.price === 'number' ? '$' + v.price.toLocaleString() : v.price;
+  var calcH = price ? '<div class="calc-box"><h4>Payment Calculator</h4>' +
+    '<label>Down Payment ($)</label><input type="number" id="dp" value="' + dp + '" step="100" oninput="calcPmt(' + price + ')">' +
+    '<label>Interest Rate (%)</label><input type="number" id="ir" value="5" step="0.1" oninput="calcPmt(' + price + ')">' +
+    '<label>Loan Term (months)</label><input type="number" id="lt" value="60" oninput="calcPmt(' + price + ')">' +
+    '<div class="calc-result"><div class="spec-label">Estimated Monthly Payment</div><div class="monthly" id="monthly">$' + pmt.toFixed(2) + '</div><div class="calc-note">*Estimate only. Financing through Scott Credit Union.</div></div></div>' : '';
+
+  var html =
+    '<div class="detail-container">' +
+      '<button class="back-btn" onclick="showPage(\'' + backPage + '\')">← Back to ' + backLabel + '</button>' +
+      '<div class="detail-title">' + v.year + ' ' + v.make + ' ' + v.model + '</div>' +
+      '<div class="detail-grid">' +
+        '<div>' + carH + '</div>' +
+        '<div>' +
+          '<div class="d-price">' + priceDisplay + '</div>' +
+          '<div class="specs-title">Specifications</div>' + specsH +
+          (v.description ? '<div class="specs-title">Description</div><div class="d-desc">' + v.description + '</div>' : '') +
+          (v.features && v.features.length ? '<div class="specs-title">Features</div><ul class="feat-list">' + v.features.map(function(f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '') +
+          calcH +
+          '<button class="call-btn" onclick="location.href=\'tel:2176272007\'">📞 Call Us: 217-627-2007</button>' +
+        '</div>' +
+      '</div>';
+
+  if (similar.length) {
+    html += '<div style="margin-top:2rem"><div class="ph"><h2 style="font-size:1.35rem">Similar Vehicles</h2><div class="ph-div"></div></div>' +
+      '<div class="inv-grid">' + similar.map(function(s) { return cardHTML(s); }).join('') + '</div></div>';
+  }
+  html += '</div>';
+
+  document.getElementById('page-detail').innerHTML = html;
+  
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('nav a').forEach(function(a) { a.classList.remove('active'); });
+  document.getElementById('page-detail').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Carousel controls
+function chgSlide(dir) {
+  _slide = (_slide + dir + _imgs.length) % _imgs.length;
+  updSlide();
+}
+
+function goSlide(i) {
+  _slide = i;
+  updSlide();
+}
+
+function updSlide() {
+  var img = document.getElementById('car-img');
+  var counter = document.getElementById('car-counter');
+  var thumbs = document.querySelectorAll('#car-thumbs img');
+  
+  if (img) img.src = _imgs[_slide];
+  if (counter) counter.textContent = (_slide + 1) + ' / ' + _imgs.length;
+  thumbs.forEach(function(t, i) { t.classList.toggle('active', i === _slide); });
+}
+
+function calcPmt(price) {
+  var dp = parseFloat(document.getElementById('dp').value) || 0;
+  var r = parseFloat(document.getElementById('ir').value) || 5;
+  var m = parseFloat(document.getElementById('lt').value) || 60;
+  var loan = price - dp;
+  var mr = (r / 100) / 12;
+  var pmt = mr > 0 ? loan * (mr * Math.pow(1 + mr, m)) / (Math.pow(1 + mr, m) - 1) : loan / m;
+  document.getElementById('monthly').textContent = '$' + pmt.toFixed(2);
+}
+
+// ─── LOGIN ─────────────────────────────────────────────────
+function openLogin() {
+  document.getElementById('login-overlay').classList.add('show');
+  setTimeout(function() { document.getElementById('login-user').focus(); }, 60);
+}
+
+function closeLogin() {
+  document.getElementById('login-overlay').classList.remove('show');
+  document.getElementById('login-err').textContent = '';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+function attemptLogin() {
+  var user = document.getElementById('login-user').value;
+  var pass = document.getElementById('login-pass').value;
+  
+  if (user === '12345' && pass === '12345') {
+    closeLogin();
+    document.getElementById('admin-panel').classList.add('open');
+    refreshManage();
+  } else {
+    document.getElementById('login-err').textContent = 'Invalid username or password';
+  }
+}
+
+// ─── ADMIN ─────────────────────────────────────────────────
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+}
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.admin-sec').forEach(function(s) { s.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('sec-' + id).classList.add('active');
+  if (id === 'manage') refreshManage();
+}
+
+document.getElementById('add-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var rawImgs = document.getElementById('a-imgs').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+  var priceVal = document.getElementById('a-price').value;
+  
+  var v = {
+    id: Date.now(),
+    year: document.getElementById('a-year').value,
+    make: document.getElementById('a-make').value.toUpperCase(),
+    model: document.getElementById('a-model').value.toUpperCase(),
+    type: document.getElementById('a-type').value,
+    price: priceVal.toLowerCase().includes('call') ? 'Call for Price' : parseFloat(priceVal),
+    color: document.getElementById('a-color').value,
+    mileage: document.getElementById('a-mileage').value,
+    engine: document.getElementById('a-engine').value,
+    drivetrain: document.getElementById('a-drive').value,
+    bodystyle: document.getElementById('a-body').value,
+    vin: document.getElementById('a-vin').value,
+    stock: document.getElementById('a-stock').value,
+    images: rawImgs,
+    imageCount: rawImgs.length || 1,
+    features: document.getElementById('a-feat').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean),
+    description: document.getElementById('a-desc').value,
+    newArrival: document.getElementById('a-new').checked
+  };
+  
+  DB.push(v);
+  save();
+  alert('Vehicle added successfully!');
+  this.reset();
+  document.getElementById('a-new').checked = false;
+});
+
+function refreshManage() {
+  document.getElementById('manage-list').innerHTML = DB.map(function(v) {
+    var priceDisplay = typeof v.price === 'number' ? '$' + v.price.toLocaleString() : v.price;
+    return '<div class="v-list-item">' +
+      '<div><strong>' + v.year + ' ' + v.make + ' ' + v.model + '</strong><br>' +
+        '<small>Stock: ' + (v.stock || '—') + ' | ' + v.type + ' | ' + priceDisplay +
+        (v.newArrival ? ' | ⭐ NEW' : '') + '</small></div>' +
+      '<div class="btn-row">' +
+        '<button class="edit-btn" onclick="editVehicle(' + v.id + ')">Edit</button>' +
+        '<button class="del-btn" onclick="delVehicle(' + v.id + ')">Delete</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function delVehicle(id) {
+  if (!confirm('Delete this vehicle?')) return;
+  DB = DB.filter(function(v) { return v.id !== id; });
+  save();
+  refreshManage();
+}
+
+function editVehicle(id) {
+  var v = DB.find(function(x) { return x.id === id; });
+  if (!v) return;
+  
+  document.getElementById('a-year').value = v.year;
+  document.getElementById('a-make').value = v.make;
+  document.getElementById('a-model').value = v.model;
+  document.getElementById('a-type').value = v.type;
+  document.getElementById('a-price').value = v.price;
+  document.getElementById('a-color').value = v.color || '';
+  document.getElementById('a-mileage').value = v.mileage || '';
+  document.getElementById('a-engine').value = v.engine || '';
+  document.getElementById('a-drive').value = v.drivetrain || '';
+  document.getElementById('a-body').value = v.bodystyle || '';
+  document.getElementById('a-vin').value = v.vin || '';
+  document.getElementById('a-stock').value = v.stock || '';
+  var imgs = v.images || getImages(v);
+  document.getElementById('a-imgs').value = imgs.join('\n');
+  document.getElementById('a-feat').value = (v.features || []).join('\n');
+  document.getElementById('a-desc').value = v.description || '';
+  document.getElementById('a-new').checked = !!v.newArrival;
+  
+  DB = DB.filter(function(x) { return x.id !== id; });
+  save();
+  switchTab(document.querySelectorAll('.admin-tab')[0], 'add');
+  alert('Loaded for editing. Update and click "Add Vehicle" to save.');
+}
+
+function exportData() {
+  document.getElementById('ie-data').value = JSON.stringify(DB, null, 2);
+  alert('Exported!');
+}
+
+function importData() {
+  try {
+    var d = JSON.parse(document.getElementById('ie-data').value);
+    if (!confirm('Replace all inventory?')) return;
+    DB = d;
+    save();
+    refreshManage();
+    alert('Import successful!');
+  } catch (e) {
+    alert('Invalid JSON');
+  }
+}
+</script>
+</body>
+</html>
